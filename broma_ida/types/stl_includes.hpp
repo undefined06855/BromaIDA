@@ -10,3 +10,7 @@ using va_list = char*;
 #include <set> // IWYU pragma: keep
 #include <unordered_set> // IWYU pragma: keep
 #include <string> // IWYU pragma: keep
+#include <mutex>
+#include <atomic>
+#include <list>
+#include <stddef.h>

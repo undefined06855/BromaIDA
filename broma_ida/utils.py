@@ -239,25 +239,30 @@ class STLUtils:
             return STLNode(const, stripped, ptr=ptr)
 
         # find the outermost template bracket
-        template_start = stl_t.index("<")
-        type_name = stl_t[:template_start].strip()
-        # everything between outermost < and >
-        inner = stl_t[template_start + 1:stl_t.rindex(">")]
-
         args: list[STLNode] = []
         depth = 0
         token_start = 0
+        type_name = ""
 
-        for i, c in enumerate(inner + ","):
-            if c == "<":
-                depth += 1
-            elif c == ">":
-                depth -= 1
-            elif c == "," and depth == 0:
-                args.append(
-                    STLUtils.split_stl_type(inner[token_start:i].strip())
-                )
-                token_start = i + 1
+        try:
+            template_start = stl_t.index("<")
+            type_name = stl_t[:template_start].strip()
+            # everything between outermost < and >
+            inner = stl_t[template_start + 1:stl_t.rindex(">")]
+
+            for i, c in enumerate(inner + ","):
+                if c == "<":
+                    depth += 1
+                elif c == ">":
+                    depth -= 1
+                elif c == "," and depth == 0:
+                    args.append(
+                        STLUtils.split_stl_type(inner[token_start:i].strip())
+                    )
+                    token_start = i + 1
+        except:
+            print(stl_t)
+            type_name = stl_t.strip()
 
         return STLNode(const, type_name, args, ptr)
 
