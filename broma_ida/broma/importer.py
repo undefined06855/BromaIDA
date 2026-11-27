@@ -237,7 +237,8 @@ class VerifyUtils:
 class BIUtils:
     """BromaImporter utilities"""
 
-    _common_clang_argv = "-x c++ -nostdlib -nostdinc -nostdinc++"
+    # _common_clang_argv = "-x c++ -nostdlib -nostdinc -nostdinc++"
+    _common_clang_argv = "-x c++ -nostdlib"
 
     _plat_to_parser_argv: dict[BROMA_PLATFORMS, str] = {
         "win": "-target x86_64-pc-win32",
